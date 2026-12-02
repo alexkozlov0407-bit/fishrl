@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FishRL | Elite Rocket League Esports, Coaching & Tournaments</title>
+  <meta name="description" content="Welcome to FishRL - The premier Rocket League esports community, elite SSL/GC/Champ coaching, regular tournaments, giveaways and creator content." />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-dark: #070b12;
+      --bg-card: rgba(14, 22, 35, 0.75);
+      --bg-card-hover: rgba(22, 34, 56, 0.85);
+      --ocean-deep: #0a1320;
+      --ocean-blue: #00d2ff;
+      --cyan-glow: #38bdf8;
+      --accent-orange: #ff7b00;
+      --gold-rank: #f59e0b;
+      --ssl-white: #f8fafc;
+      --gc-red: #ef4444;
+      --champ-purple: #a855f7;
+      --border-glow: rgba(56, 189, 248, 0.25);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(0, 210, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 70%, rgba(255, 123, 0, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(10, 19, 32, 0.9) 0%, #070b12 100%);
+      background-attachment: fixed;
+    }
+
+    /* Ambient particles grid */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .font-sub {
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(7, 11, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-glow);
+      transition: all 0.3s ease;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .nav-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--ocean-blue);
+      box-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+      object-fit: cover;
+    }
+
+    .nav-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, var(--ocean-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      font-family: 'Rajdhani', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links a:hover {
+      color: var(--ocean-blue);
+      text-shadow: 0 0 8px rgba(0, 210, 255, 0.6);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #5865F2, #4752c4);
+      color: #fff !important;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 14px rgba(88, 101, 242, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(88, 101, 242, 0.6);
+      filter: brightness(1.1);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-top: 150px;
+      padding-bottom: 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 210, 255, 0.1);
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      color: var(--ocean-blue);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(120deg, #00d2ff, #3b82f6, #ff7b00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .hero-lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 540px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: 'Rajdhani', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .btn-discord {
+      background: linear-gradient(135deg, #5865F2, #4752c4);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 18px rgba(88, 101, 242, 0.4);
+    }
+
+    .btn-discord:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(88, 101, 242, 0.6);
+    }
+
+    .btn-youtube {
+      background: linear-gradient(135deg, #ff0000, #cc0000);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 18px rgba(255, 0, 0, 0.35);
+    }
+
+    .btn-youtube:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 0, 0, 0.55);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border: 1px solid var(--border-glow);
+    }
+
+    .btn-outline:hover {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: var(--ocean-blue);
+      color: var(--ocean-blue);
+    }
+
+    /* Hero Visual Card */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-badge-glow {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(0, 210, 255, 0.25) 0%, rgba(255, 123, 0, 0.15) 50%, transparent 70%);
+      filter: blur(40px);
+      z-index: 0;
+      animation: pulseGlow 6s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(0.9); opacity: 0.6; }
+      100% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 1;
+      background: var(--bg-card);
+      border: 2px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .hero-logo-img {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      margin-bottom: 20px;
+      object-fit: cover;
+    }
+
+    .hero-card-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-number {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ocean-blue);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Live Tournament Banner */
+    .tournament-banner {
+      background: linear-gradient(90deg, rgba(255, 123, 0, 0.15), rgba(0, 210, 255, 0.12));
+      border: 1px solid rgba(255, 123, 0, 0.4);
+      border-radius: 16px;
+      padding: 24px 32px;
+      margin: 40px 0 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tournament-banner::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255, 123, 0, 0.3), transparent 70%);
+      filter: blur(30px);
+    }
+
+    .tournament-info h3 {
+      font-size: 1.35rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .tournament-badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .tournament-info p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Section Headers */
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #fff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.25rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Coaching Program Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+      margin-bottom: 80px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.3s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      background: var(--bg-card-hover);
+      border-color: var(--ocean-blue);
+      box-shadow: 0 16px 36px rgba(0, 210, 255, 0.15);
+    }
+
+    .card-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      background: rgba(0, 210, 255, 0.1);
+      color: var(--ocean-blue);
+      border: 1px solid rgba(0, 210, 255, 0.3);
+    }
+
+    .card-icon.orange {
+      background: rgba(255, 123, 0, 0.1);
+      color: var(--accent-orange);
+      border-color: rgba(255, 123, 0, 0.3);
+    }
+
+    .card-icon.purple {
+      background: rgba(168, 85, 247, 0.1);
+      color: var(--champ-purple);
+      border-color: rgba(168, 85, 247, 0.3);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .feature-list li i {
+      color: var(--ocean-blue);
+      font-size: 0.85rem;
+    }
+
+    /* Path to SSL / Rank Progression */
+    .ranks-strip {
+      background: rgba(14, 22, 35, 0.6);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 90px;
+      text-align: center;
+    }
+
+    .ranks-strip h3 {
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+      color: var(--ssl-white);
+    }
+
+    .rank-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+    }
+
+    .rank-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px 12px;
+      transition: all 0.25s ease;
+    }
+
+    .rank-item:hover {
+      border-color: var(--ocean-blue);
+      transform: scale(1.05);
+    }
+
+    .rank-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .rank-silver { color: #94a3b8; }
+    .rank-gold { color: #f59e0b; }
+    .rank-plat { color: #06b6d4; }
+    .rank-diamond { color: #38bdf8; }
+    .rank-champ { color: #c084fc; }
+    .rank-gc { color: #ef4444; }
+    .rank-ssl { 
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 20px rgba(0, 210, 255, 0.7);
+    }
+
+    /* Roster & Leadership Table */
+    .roster-section {
+      margin-bottom: 90px;
+    }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .roster-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.25s ease;
+    }
+
+    .roster-card:hover {
+      border-color: var(--ocean-blue);
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+
+    .roster-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--ocean-blue), #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .roster-avatar.owner {
+      background: linear-gradient(135deg, #ff7b00, #dc2626);
+      box-shadow: 0 0 12px rgba(255, 123, 0, 0.6);
+    }
+
+    .roster-details h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge-owner { background: rgba(255, 123, 0, 0.2); color: #ff9800; border: 1px solid rgba(255, 123, 0, 0.4); }
+    .badge-manager { background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); }
+    .badge-mod { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-vfx { background: rgba(236, 72, 153, 0.2); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.4); }
+
+    /* Open Positions / Hiring */
+    .hiring-box {
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.08), rgba(168, 85, 247, 0.08));
+      border: 1px dashed var(--ocean-blue);
+      border-radius: 16px;
+      padding: 36px;
+      text-align: center;
+      margin-bottom: 90px;
+    }
+
+    .hiring-box h3 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .hiring-box p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+    }
+
+    .roles-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .role-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Live Discord Feed & Community Highlights */
+    .feed-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 90px;
+    }
+
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .feed-header h3 {
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feed-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 3px solid var(--ocean-blue);
+      align-items: center;
+    }
+
+    .feed-item.demote {
+      border-left-color: #ef4444;
+    }
+
+    .feed-item.promo {
+      border-left-color: #10b981;
+    }
+
+    .feed-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: monospace;
+      min-width: 90px;
+    }
+
+    .feed-content {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #04070d;
+      padding: 50px 0 30px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand h4 {
+      color: #fff;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-links h5 {
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links ul li a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links ul li a:hover {
+      color: var(--ocean-blue);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.8rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .hero-lead {
+        margin: 0 auto 32px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .tournament-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#home" class="nav-brand">
+        <img src="logo.png" alt="FishRL Logo" class="nav-logo" />
+        <span class="nav-title">FishRL Esports</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#coaching">Coaching</a></li>
+        <li><a href="#tournaments">Tournaments</a></li>
+        <li><a href="#ranks">Path to SSL</a></li>
+        <li><a href="#roster">Staff & Team</a></li>
+        <li><a href="#recruitment">We're Hiring</a></li>
+        <li><a href="javascript:void(0)" id="nav-owner-btn" onclick="openOwnerAuthModal()" style="color: #fbbf24;"><i class="fa-solid fa-lock"></i> Owner Login</a></li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span id="owner-mode-badge" style="display: none; align-items: center; gap: 6px; background: rgba(245, 158, 11, 0.2); border: 1px solid #f59e0b; color: #fbbf24; font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; font-weight: 700;">
+          <i class="fa-solid fa-crown"></i> OWNER MODE
+        </span>
+        <a href="https://discord.gg/2Vaf8YgwUU" target="_blank" rel="noopener noreferrer" class="nav-cta">
+          <i class="fa-brands fa-discord"></i> Join Discord
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="hero-tag">
+            <i class="fa-solid fa-gamepad"></i> OFFICIAL ROCKET LEAGUE COMMUNITY & ESPORTS
+          </div>
+          <h1>
+            LEVEL UP YOUR GAME WITH
+            <span class="hero-highlight">FREE COACHING & EVENTS</span>
+          </h1>
+          <p class="hero-lead">
+            Are you struggling to rank up in Rocket League? Want Supersonic Legends, Grand Champions, and Champions to coach you <strong>FOR 100% FREE</strong>? Join FishRL and forge your path straight to SSL.
+          </p>
+          <div class="hero-actions">
+            <a href="https://discord.gg/2Vaf8YgwUU" target="_blank" rel="noopener noreferrer" class="btn btn-discord">
+              <i class="fa-brands fa-discord"></i> Join Discord Community
+            </a>
+            <a href="https://www.youtube.com/@FishRLKBM" target="_blank" rel="noopener noreferrer" class="btn btn-youtube">
+              <i class="fa-brands fa-youtube"></i> Subscribe on YouTube
+            </a>
+            <a href="#coaching" class="btn btn-outline">
+              <i class="fa-solid fa-graduation-cap"></i> Free Coaching
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-badge-glow"></div>
+          <div class="hero-card">
+            <img src="logo.png" alt="FishRL Emblem" class="hero-logo-img" />
+            <h3 style="font-size: 1.3rem; margin-bottom: 6px;">FISH [RL]</h3>
+            <p style="color: var(--ocean-blue); font-size: 0.9rem; font-weight: 600; margin-bottom: 16px;">KBM Competitor & Content Creator</p>
+            <div class="hero-card-stats">
+              <div>
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Free Coaching</div>
+              </div>
+              <div>
+                <div class="stat-number">SSL/GC</div>
+                <div class="stat-label">Mentorship</div>
+              </div>
+              <div>
+                <div class="stat-number">PRIZES</div>
+                <div class="stat-label">Tournaments</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Events & Tournaments Section -->
+      <div id="events-container">
+        <!-- Loaded dynamically via /api/events -->
+        <div class="tournament-banner" id="tournaments">
+          <div class="tournament-info">
+            <h3>
+              <span class="tournament-badge">ACTIVE NOW</span>
+              🏆 COMMUNITY CLIP TOURNAMENT OPEN FOR ENTRIES!
+            </h3>
+            <p>
+              Post your best Rocket League clip in <strong>#tournament-channel</strong> on Discord! Entries are reviewed within 24 hours. The winner earns the prestigious <strong>@👑Tournament Winner</strong> title for the week and gets exclusive 1-on-1 games with <strong>@THE FISH</strong> anytime!
+            </p>
+          </div>
+          <div>
+            <a href="https://discord.gg/2Vaf8YgwUU" target="_blank" rel="noopener noreferrer" class="btn btn-discord" style="white-space: nowrap;">
+              <i class="fa-solid fa-trophy"></i> Submit Clip
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Coaching Section -->
+  <section id="coaching" style="padding: 60px 0;">
+    <div class="container">
+      <div class="section-title">
+        <h2>FREE SPECIALIZED COACHING</h2>
+        <p>No paywalls, no gimmicks. Dedicated GameSense and Freestyle coaching to elevate every rank from Bronze to Grand Champion.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- GameSense Coaching -->
+        <div class="card">
+          <div class="card-icon">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3>GameSense Coaching (G)</h3>
+          <p>Master the mental side of Rocket League. Learn high-IQ rotations, positioning, shadow defense, and tactical decision-making.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i> Tactical match & replay overlooks</li>
+            <li><i class="fa-solid fa-check"></i> Shadow defense & 50/50 mastery</li>
+            <li><i class="fa-solid fa-check"></i> Dedicated positioning & boost economy drills</li>
+            <li><i class="fa-solid fa-check"></i> Silver 3 through GC custom training packs</li>
+          </ul>
+          <a href="https://discord.gg/2Vaf8YgwUU" target="_blank" class="btn btn-outline" style="width: 100%; justify-content: center;">
+            Request G-Coach
+          </a>
+        </div>
+
+        <!-- Freestyle & Mechanics Coaching -->
+        <div class="card">
+          <div class="card-icon orange">
+            <i class="fa-solid fa-fire"></i>
+          </div>
+          <h3>Freestyle & Mechs (FS)</h3>
+          <p>Unlock elite car mechanics, clean aerial recoveries, speedflips, air dribbles, flip resets, and flashy freestyle setups.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i> Precision car & ball control drills</li>
+            <li><i class="fa-solid fa-check"></i> Advanced directional air roll technique</li>
+            <li><i class="fa-solid fa-check"></i> Wall-to-air dribbles & double taps</li>
+            <li><i class="fa-solid fa-check"></i> Curated mechanic packs by certified FS Head Coaches</li>
+          </ul>
+          <a href="https://discord.gg/2Vaf8YgwUU" target="_blank" class="btn btn-outline" style="width: 100%; justify-content: center;">
+            Request FS-Coach
+          </a>
+        </div>
+
+        <!-- Creator & Community Perks -->
+        <div class="card">
+          <div class="card-icon purple">
+            <i class="fa-solid fa-gift"></i>
+          </div>
+          <h3>Videos, Events & Giveaways</h3>
+          <p>FishRL creates videos directly with the community! Jump in matches, join custom lobbies, and win real rewards.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i> Appear in official YouTube videos with FishRL</li>
+            <li><i class="fa-solid fa-check"></i> Frequent giveaways every 250–500 subscribers</li>
+            <li><i class="fa-solid fa-check"></i> Win Discord Nitro, Apple Gift Cards & Robux</li>
+            <li><i class="fa-solid fa-check"></i> Custom community scrims and bracket tournaments</li>
+          </ul>
+          <a href="https://www.youtube.com/@FishRLKBM" target="_blank" class="btn btn-outline" style="width: 100%; justify-content: center;">
+            Watch Videos
+          </a>
+        </div>
+      </div>
+
+      <!-- Rank Progression Path -->
+      <div class="ranks-strip" id="ranks">
+        <h3>YOUR ROAD TO SUPERSONIC LEGEND</h3>
+        <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">
+          Our certified coaches track your progression step-by-step from training rank all the way to top-tier competitive play.
+        </p>
+        <div class="rank-steps">
+          <div class="rank-item">
+            <span class="rank-tag rank-silver">SILVER</span>
+            <span style="font-size: 0.8rem; color: #94a3b8;">Fundamentals</span>
+          </div>
+          <div class="rank-item">
+            <span class="rank-tag rank-gold">GOLD</span>
+            <span style="font-size: 0.8rem; color: #94a3b8;">Rotations</span>
+          </div>
+          <div class="rank-item">
+            <span class="rank-tag rank-plat">PLATINUM</span>
+            <span style="font-size: 0.8rem; color: #94a3b8;">Speed & Aerials</span>
+          </div>
+          <div class="rank-item">
+            <span class="rank-tag rank-diamond">DIAMOND</span>
+            <span style="font-size: 0.8rem; color: #94a3b8;">Consistency</span>
+          </div>
+          <div class="rank-item">
+            <span class="rank-tag rank-champ">CHAMPION</span>
+            <span style="font-size: 0.8rem; color: #94a3b8;">Game Pace</span>
+          </div>
+          <div class="rank-item">
+            <span class="rank-tag rank-gc">GRAND CHAMP</span>
+            <span style="font-size: 0.8rem; color: #94a3b8;">Elite Control</span>
+          </div>
+          <div class="rank-item" style="border-color: var(--ocean-blue); background: rgba(0, 210, 255, 0.08);">
+            <span class="rank-tag rank-ssl">SSL 👑</span>
+            <span style="font-size: 0.8rem; color: #38bdf8;">Peak Mastery</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Positions & Hiring -->
+  <section id="recruitment" style="padding: 20px 0 60px;">
+    <div class="container">
+      <div class="hiring-box">
+        <h3>WE ARE ACTIVELY RECRUITING STAFF & COACHES!</h3>
+        <p>
+          Passionate about Rocket League and want to help lower ranks level up? FishRL operates on high mentorship standards and rewards active members. Plus: <strong>1 Invite = Promotion!</strong>
+        </p>
+        <div class="roles-pills">
+          <span class="role-pill"><i class="fa-solid fa-gamepad" style="color: var(--ocean-blue);"></i> GameSense Coaches (G)</span>
+          <span class="role-pill"><i class="fa-solid fa-bolt" style="color: var(--accent-orange);"></i> Freestyle Coaches (FS)</span>
+          <span class="role-pill"><i class="fa-solid fa-video" style="color: #ec4899;"></i> VFX / Video Editors</span>
+          <span class="role-pill"><i class="fa-solid fa-rocket" style="color: #a855f7;"></i> Discord Server Boosters</span>
+          <span class="role-pill"><i class="fa-solid fa-shield-halved" style="color: #10b981;"></i> Community Moderators</span>
+        </div>
+        <a href="https://discord.gg/2Vaf8YgwUU" target="_blank" rel="noopener noreferrer" class="btn btn-discord">
+          <i class="fa-brands fa-discord"></i> Apply via Discord
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Staff & Leadership Roster -->
+  <section id="roster" class="roster-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>LEADERSHIP & RECENT PROMOTIONS</h2>
+        <p>Meet the team driving the FishRL community, tournaments, and coaching operations.</p>
+      </div>
+
+      <div class="roster-grid">
+        <div class="roster-card">
+          <div class="roster-avatar owner">🐟</div>
+          <div class="roster-details">
+            <h4>Fish [RL]</h4>
+            <span class="role-badge badge-owner">Owner & Founder</span>
+          </div>
+        </div>
+
+        <div class="roster-card">
+          <div class="roster-avatar">VIP</div>
+          <div class="roster-details">
+            <h4>random guy</h4>
+            <span class="role-badge badge-owner">VIP / Co-Owner</span>
+          </div>
+        </div>
+
+        <div class="roster-card">
+          <div class="roster-avatar">M</div>
+          <div class="roster-details">
+            <h4>ynar 🐐</h4>
+            <span class="role-badge badge-manager">Manager</span>
+          </div>
+        </div>
+
+        <div class="roster-card">
+          <div class="roster-avatar">HM</div>
+          <div class="roster-details">
+            <h4>𝔐00𝔫𝔏1𝔤𝔥𝔱 🌙</h4>
+            <span class="role-badge badge-mod">Head Staff</span>
+          </div>
+        </div>
+
+        <div class="roster-card">
+          <div class="roster-avatar">ST</div>
+          <div class="roster-details">
+            <h4>1newhorizon</h4>
+            <span class="role-badge badge-mod">Staff</span>
+          </div>
+        </div>
+
+        <div class="roster-card">
+          <div class="roster-avatar" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">FX</div>
+          <div class="roster-details">
+            <h4>r1verr</h4>
+            <span class="role-badge badge-vfx">VFX Editor</span>
+          </div>
+        </div>
+
+        <div class="roster-card">
+          <div class="roster-avatar" style="background: linear-gradient(135deg, #f59e0b, #d97706);">G3</div>
+          <div class="roster-details">
+            <h4>MoneyOnMeNoCap</h4>
+            <span class="role-badge" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4);">Gold 1-3 Promoted</span>
+          </div>
+        </div>
+
+        <div class="roster-card">
+          <div class="roster-avatar" style="background: linear-gradient(135deg, #38bdf8, #2563eb);">D3</div>
+          <div class="roster-details">
+            <h4>🎄F4RMER🎄</h4>
+            <span class="role-badge" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);">Diamond 1-3 Promoted</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discord Activity Feed -->
+  <section style="padding-bottom: 90px;">
+    <div class="container">
+      <div class="feed-container">
+        <div class="feed-header">
+          <h3><i class="fa-solid fa-bullhorn" style="color: var(--ocean-blue);"></i> COMMUNITY DISCORD LOG</h3>
+          <span style="font-size: 0.85rem; color: var(--text-muted);"><i class="fa-solid fa-signal" style="color: #10b981;"></i> LIVE UPDATES</span>
+        </div>
+        <div class="feed-list">
+          <div class="feed-item promo">
+            <span class="feed-meta">[LOG]</span>
+            <div class="feed-content"><strong>@𝔐00𝔫𝔏1𝔤𝔥𝔱 🌙</strong> has been promoted to <strong>@Head Staff</strong></div>
+          </div>
+          <div class="feed-item promo">
+            <span class="feed-meta">[LOG]</span>
+            <div class="feed-content"><strong>@ynar🐐</strong> has been promoted to <strong>@Manager</strong></div>
+          </div>
+          <div class="feed-item promo">
+            <span class="feed-meta">[LOG]</span>
+            <div class="feed-content"><strong>@1newhorizon</strong> has been promoted to <strong>@Staff</strong></div>
+          </div>
+          <div class="feed-item promo">
+            <span class="feed-meta">[LOG]</span>
+            <div class="feed-content"><strong>@🎄F4RMER🎄</strong> has reached <strong>@Diamond 1-3</strong> through community coaching!</div>
+          </div>
+          <div class="feed-item promo">
+            <span class="feed-meta">[LOG]</span>
+            <div class="feed-content"><strong>@MoneyOnMeNoCap</strong> ranked up to <strong>@Gold 1-3</strong>! Congrats!</div>
+          </div>
+          <div class="feed-item">
+            <span class="feed-meta">[ANNOUNCEMENT]</span>
+            <div class="feed-content"><strong>Fish [RL]</strong>: CLIP TOURNAMENT IS ACCEPTING ENTRIES in <strong>#tournament-channel</strong>!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+            <img src="logo.png" alt="FishRL" style="width: 36px; height: 36px; border-radius: 50%;" />
+            <h4 style="margin: 0;">FISHRL ESPORTS</h4>
+          </div>
+          <p>
+            An elite Rocket League community providing high-rank free coaching, regular prize tournaments, YouTube creator collaborations, and giveaways.
+          </p>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#coaching">Free Coaching</a></li>
+            <li><a href="#tournaments">Clip Tournaments</a></li>
+            <li><a href="#recruitment">Coaches Wanted</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Official Links</h5>
+          <ul>
+            <li><a href="https://discord.gg/2Vaf8YgwUU" target="_blank"><i class="fa-brands fa-discord"></i> Discord Server</a></li>
+            <li><a href="https://www.youtube.com/@FishRLKBM" target="_blank"><i class="fa-brands fa-youtube"></i> YouTube Channel</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div>&copy; 2026 FishRL Esports & Community. Built for Rocket League competitors.</div>
+        <div>
+          <button onclick="openOwnerAuthModal()" style="background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.8rem; display: flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-lock"></i> Owner Portal (gamingred716)
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Owner Authentication Modal -->
+  <div id="owner-auth-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #0f172a; border: 2px solid var(--border-glow); border-radius: 16px; width: 100%; max-width: 440px; padding: 32px; box-shadow: 0 25px 60px rgba(0,0,0,0.8); text-align: center; position: relative;">
+      <button onclick="closeOwnerAuthModal()" style="position: absolute; top: 16px; right: 16px; background: transparent; border: none; color: var(--text-muted); font-size: 1.3rem; cursor: pointer;">&times;</button>
+      <div style="width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 50%; background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: #fbbf24;">
+        <i class="fa-solid fa-crown"></i>
+      </div>
+      <h3 style="font-size: 1.4rem; color: #fff; margin-bottom: 8px;">Owner Authentication</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">
+        Enter the secret owner passphrase to edit, create, or delete community events and tournaments in real-time.
+      </p>
+      <form onsubmit="event.preventDefault(); verifyOwnerPassword();">
+        <input type="password" id="owner-password-input" placeholder="Enter owner password..." style="width: 100%; background: #070b12; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 14px 16px; color: #fff; font-size: 1rem; margin-bottom: 12px; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--ocean-blue)'" onblur="this.style.borderColor='rgba(255,255,255,0.15)'" />
+        <div id="auth-error-msg" style="display: none; color: #f87171; font-size: 0.85rem; margin-bottom: 14px; text-align: left;"></div>
+        <button type="submit" class="btn btn-discord" style="width: 100%; justify-content: center; padding: 12px;">
+          Unlock Owner Mode
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner Event Management Panel Modal -->
+  <div id="owner-panel-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); z-index: 10000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #0f172a; border: 2px solid var(--border-glow); border-radius: 16px; width: 100%; max-width: 680px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.9);">
+      <div style="padding: 24px 28px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <i class="fa-solid fa-crown" style="color: #fbbf24; font-size: 1.3rem;"></i>
+          <h3 style="font-size: 1.25rem; color: #fff; margin: 0;">Owner Event Manager</h3>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button onclick="ownerLogout()" class="btn" style="padding: 6px 14px; font-size: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1;">Logout</button>
+          <button onclick="closeOwnerControlPanel()" style="background: transparent; border: none; color: var(--text-muted); font-size: 1.4rem; cursor: pointer;">&times;</button>
+        </div>
+      </div>
+      <div style="padding: 24px 28px; overflow-y: auto; flex-grow: 1;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
+            All modifications update immediately on the live website for every visitor.
+          </p>
+          <button onclick="openAddEventModal()" class="btn btn-discord" style="padding: 10px 18px; font-size: 0.85rem;">
+            <i class="fa-solid fa-plus"></i> Add Event
+          </button>
+        </div>
+        <div id="admin-events-list">
+          <!-- Populated by admin.js -->
+        </div>
+      </div>
+      <div style="padding: 16px 28px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2);">
+        <button onclick="resetDefaultEvents()" class="btn" style="padding: 6px 14px; font-size: 0.8rem; background: transparent; border: 1px dashed rgba(255,255,255,0.2); color: var(--text-muted);">
+          <i class="fa-solid fa-rotate-left"></i> Restore Default
+        </button>
+        <button onclick="closeOwnerControlPanel()" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.85rem;">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Event Modal -->
+  <div id="event-form-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); z-index: 10001; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #0f172a; border: 2px solid var(--ocean-blue); border-radius: 16px; width: 100%; max-width: 540px; padding: 28px; box-shadow: 0 25px 60px rgba(0,0,0,0.9); position: relative;">
+      <button onclick="closeEventFormModal()" style="position: absolute; top: 16px; right: 16px; background: transparent; border: none; color: var(--text-muted); font-size: 1.3rem; cursor: pointer;">&times;</button>
+      <h3 id="modal-event-title" style="font-size: 1.3rem; color: #fff; margin-bottom: 18px;">Edit Event</h3>
+      <form onsubmit="saveEventForm(event)">
+        <input type="hidden" id="event-edit-id" value="" />
+        <div style="margin-bottom: 14px;">
+          <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">Status Tag (e.g., ACTIVE NOW, UPCOMING, THIS WEEKEND)</label>
+          <input type="text" id="event-form-tag" required style="width: 100%; background: #070b12; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 10px 14px; color: #fff; font-size: 0.95rem; outline: none;" />
+        </div>
+        <div style="margin-bottom: 14px;">
+          <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">Event Title</label>
+          <input type="text" id="event-form-title" required placeholder="e.g. 2v2 CASH TOURNAMENT" style="width: 100%; background: #070b12; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 10px 14px; color: #fff; font-size: 0.95rem; outline: none;" />
+        </div>
+        <div style="margin-bottom: 14px;">
+          <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">Description / Instructions</label>
+          <textarea id="event-form-desc" required rows="4" placeholder="Enter tournament details, entry rules, prizes, and channels..." style="width: 100%; background: #070b12; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 10px 14px; color: #fff; font-size: 0.95rem; outline: none; resize: vertical;"></textarea>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px;">
+          <div>
+            <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">Button Text</label>
+            <input type="text" id="event-form-btn-text" placeholder="Submit Clip" style="width: 100%; background: #070b12; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 10px 14px; color: #fff; font-size: 0.95rem; outline: none;" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">Button Link</label>
+            <input type="text" id="event-form-btn-link" placeholder="https://discord.gg/..." style="width: 100%; background: #070b12; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 10px 14px; color: #fff; font-size: 0.95rem; outline: none;" />
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" onclick="closeEventFormModal()" class="btn btn-outline" style="padding: 10px 20px;">Cancel</button>
+          <button type="submit" id="event-save-btn" class="btn btn-discord" style="padding: 10px 24px;">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin & Events Client Script -->
+  <script src="admin.js"></script>
+</body>
+</html>
