@@ -13,7 +13,8 @@
   ];
 
   let currentEvents = [];
-  let currentPassword = sessionStorage.getItem('fishrl_owner_pwd') || '';
+  sessionStorage.removeItem('fishrl_owner_pwd');
+  let currentPassword = '';
 
   // Render events container
   window.renderEvents = function(events) {
@@ -38,7 +39,7 @@
       const icon = ev.icon === 'bolt' ? 'fa-bolt' : (ev.icon === 'video' ? 'fa-video' : 'fa-trophy');
 
       return `
-        <div class="tournament-banner" id="event-${ev.id || index}">
+        <div class="tournament-banner" id="event-${escapeHtml(ev.id || index)}">
           <div class="tournament-info">
             <h3>
               <span class="tournament-badge" style="${tagColor}">${escapeHtml(ev.tag || 'EVENT')}</span>
@@ -47,14 +48,14 @@
             <p>${escapeHtml(ev.description)}</p>
           </div>
           <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-            <a href="${escapeHtml(ev.btnLink || 'https://discord.gg/2Vaf8YgwUU')}" target="_blank" rel="noopener noreferrer" class="btn btn-discord" style="white-space: nowrap;">
+            <a href="${escapeHtml(safeEventLink(ev.btnLink))}" target="_blank" rel="noopener noreferrer" class="btn btn-discord" style="white-space: nowrap;">
               <i class="fa-solid fa-arrow-up-right-from-square"></i> ${escapeHtml(ev.btnText || 'Join Event')}
             </a>
-            ${currentPassword === 'gamingred716' ? `
-              <button onclick="openEditEventModal('${ev.id}')" class="btn" style="background: rgba(255,255,255,0.08); border: 1px solid var(--border-glow); padding: 12px 16px; font-size: 0.85rem;" title="Edit Event">
+            ${Boolean(currentPassword) ? `
+              <button data-command="openEditEventModal" data-id="${escapeHtml(ev.id)}" class="btn" style="background: rgba(255,255,255,0.08); border: 1px solid var(--border-glow); padding: 12px 16px; font-size: 0.85rem;" title="Edit Event">
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
-              <button onclick="confirmDeleteEvent('${ev.id}')" class="btn" style="background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; padding: 12px 16px; font-size: 0.85rem;" title="Delete Event">
+              <button data-command="confirmDeleteEvent" data-id="${escapeHtml(ev.id)}" class="btn" style="background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; padding: 12px 16px; font-size: 0.85rem;" title="Delete Event">
                 <i class="fa-solid fa-trash"></i>
               </button>
             ` : ''}
@@ -81,6 +82,16 @@
     renderEvents(DEFAULT_EVENTS);
   };
 
+  function safeEventLink(value) {
+    try {
+      const url = new URL(value);
+      if (url.protocol === 'https:' && !url.username && !url.password) return url.href;
+    } catch {
+      // Older events can contain incomplete links.
+    }
+    return 'https://discord.gg/2Vaf8YgwUU';
+  }
+
   function escapeHtml(str) {
     if (!str) return '';
     return String(str)
@@ -102,13 +113,26 @@
     document.getElementById('auth-error-msg').style.display = 'none';
   };
 
-  window.verifyOwnerPassword = function() {
+  window.verifyOwnerPassword = async function() {
     const input = document.getElementById('owner-password-input').value.trim();
     const errorMsg = document.getElementById('auth-error-msg');
 
-    if (input === 'gamingred716') {
+    document.getElementById('owner-password-input').value = '';
+    let verified = false;
+    try {
+      const response = await fetch('/api/events', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'verify', password: input })
+      });
+      verified = response.ok;
+    } catch {
+      errorMsg.textContent = 'Could not reach the site. Please try again.';
+      errorMsg.style.display = 'block';
+      return;
+    }
+    if (verified) {
       currentPassword = input;
-      sessionStorage.setItem('fishrl_owner_pwd', input);
       closeOwnerAuthModal();
       updateOwnerUI();
       openOwnerControlPanel();
@@ -129,23 +153,23 @@
   };
 
   window.updateOwnerUI = function() {
-    const isOwner = (currentPassword === 'gamingred716');
+    const isOwner = (Boolean(currentPassword));
     const badge = document.getElementById('owner-mode-badge');
     const btnNav = document.getElementById('nav-owner-btn');
     if (badge) badge.style.display = isOwner ? 'inline-flex' : 'none';
     if (btnNav) {
       if (isOwner) {
         btnNav.innerHTML = '<i class="fa-solid fa-crown" style="color: #fbbf24;"></i> Manage Events';
-        btnNav.onclick = openOwnerControlPanel;
+        btnNav.dataset.command = 'openOwnerControlPanel';
       } else {
         btnNav.innerHTML = '<i class="fa-solid fa-lock"></i> Owner Login';
-        btnNav.onclick = openOwnerAuthModal;
+        btnNav.dataset.command = 'openOwnerAuthModal';
       }
     }
   };
 
   window.openOwnerControlPanel = function() {
-    if (currentPassword !== 'gamingred716') {
+    if (!currentPassword) {
       openOwnerAuthModal();
       return;
     }
@@ -178,10 +202,10 @@
           </p>
         </div>
         <div style="display: flex; gap: 8px;">
-          <button onclick="openEditEventModal('${ev.id}')" class="btn" style="padding: 8px 12px; font-size: 0.8rem; background: rgba(56, 189, 248, 0.15); border: 1px solid var(--ocean-blue); color: #fff;">
+          <button data-command="openEditEventModal" data-id="${escapeHtml(ev.id)}" class="btn" style="padding: 8px 12px; font-size: 0.8rem; background: rgba(56, 189, 248, 0.15); border: 1px solid var(--ocean-blue); color: #fff;">
             Edit
           </button>
-          <button onclick="confirmDeleteEvent('${ev.id}')" class="btn" style="padding: 8px 12px; font-size: 0.8rem; background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #f87171;">
+          <button data-command="confirmDeleteEvent" data-id="${escapeHtml(ev.id)}" class="btn" style="padding: 8px 12px; font-size: 0.8rem; background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #f87171;">
             Delete
           </button>
         </div>
@@ -210,7 +234,7 @@
     document.getElementById('event-form-title').value = ev.title || '';
     document.getElementById('event-form-desc').value = ev.description || '';
     document.getElementById('event-form-btn-text').value = ev.btnText || 'Submit Clip / Join';
-    document.getElementById('event-form-btn-link').value = ev.btnLink || 'https://discord.gg/2Vaf8YgwUU';
+    document.getElementById('event-form-btn-link').value = safeEventLink(ev.btnLink);
     document.getElementById('event-form-modal').style.display = 'flex';
   };
 
@@ -352,28 +376,31 @@
     }, 3000);
   }
 
-  // Keyboard shortcut: if owner types 'gamingred716' anywhere on the page
-  let keyBuffer = '';
-  window.addEventListener('keydown', (e) => {
-    // Avoid capturing while typing in inputs
-    if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
-
-    keyBuffer += e.key;
-    if (keyBuffer.length > 20) keyBuffer = keyBuffer.slice(-20);
-
-    if (keyBuffer.includes('gamingred716')) {
-      keyBuffer = '';
-      currentPassword = 'gamingred716';
-      sessionStorage.setItem('fishrl_owner_pwd', 'gamingred716');
-      updateOwnerUI();
-      openOwnerControlPanel();
-      renderEvents(currentEvents);
-      showToast('👑 Owner Authenticated via Secret Passphrase!');
-    }
-  });
-
   // Init on load
   document.addEventListener('DOMContentLoaded', () => {
+    const commands = new Map([
+      ['closeEventFormModal', window.closeEventFormModal],
+      ['closeOwnerAuthModal', window.closeOwnerAuthModal],
+      ['closeOwnerControlPanel', window.closeOwnerControlPanel],
+      ['confirmDeleteEvent', window.confirmDeleteEvent],
+      ['openAddEventModal', window.openAddEventModal],
+      ['openEditEventModal', window.openEditEventModal],
+      ['openOwnerAuthModal', window.openOwnerAuthModal],
+      ['openOwnerControlPanel', window.openOwnerControlPanel],
+      ['ownerLogout', window.ownerLogout],
+      ['resetDefaultEvents', window.resetDefaultEvents]
+    ]);
+    document.addEventListener('click', event => {
+      const control = event.target.closest('[data-command]');
+      if (!control || !commands.has(control.dataset.command)) return;
+      event.preventDefault();
+      commands.get(control.dataset.command)(control.dataset.id);
+    });
+    document.getElementById('owner-auth-form').addEventListener('submit', event => {
+      event.preventDefault();
+      verifyOwnerPassword();
+    });
+    document.getElementById('owner-event-form').addEventListener('submit', saveEventForm);
     updateOwnerUI();
     loadEvents();
   });

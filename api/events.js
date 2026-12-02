@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual, randomUUID } from 'node:crypto';
 import { put, list } from '@vercel/blob';
 
 const DEFAULT_EVENTS = [
@@ -13,32 +14,38 @@ const DEFAULT_EVENTS = [
 ];
 
 const BLOB_FILENAME = 'fish-rl-events-v1.json';
-const OWNER_PASSWORD = 'Fish2026';
+const fieldLimits = { id: 128, title: 250, description: 5000, tag: 100, btnText: 150, btnLink: 2048, icon: 50 };
+
+function validEvent(event) {
+  if (!event || !Object.entries(fieldLimits).every(([key, limit]) =>
+    typeof event[key] === 'string' && event[key].length <= limit)) return false;
+  if (!event.id || !event.title.trim() || !URL.canParse(event.btnLink)) return false;
+  const url = new URL(event.btnLink);
+  return url.protocol === 'https:' && !url.username && !url.password &&
+    Object.keys(event).every(key => Object.hasOwn(fieldLimits, key));
+}
+
+function digest(value) {
+  return createHash('sha256').update(value).digest();
+}
+
+async function readEvents() {
+  const { blobs } = await list({ prefix: BLOB_FILENAME });
+  const blob = blobs.find(item => item.pathname === BLOB_FILENAME);
+  if (!blob) return DEFAULT_EVENTS;
+  const response = await fetch(blob.url + '?v=' + Date.now(), { cache: 'no-store' });
+  if (!response.ok) throw new Error('Unable to read saved events');
+  const events = await response.json();
+  if (!Array.isArray(events)) throw new Error('Invalid saved events');
+  return events;
+}
 
 export default async function handler(req, res) {
-  // CORS & caching headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
-
+  res.setHeader('Cache-Control', 'no-store');
   // GET: Return all active events
   if (req.method === 'GET') {
     try {
-      const { blobs } = await list({ prefix: BLOB_FILENAME });
-      if (blobs.length > 0) {
-        // Fetch the latest blob content
-        const latestBlob = blobs[0];
-        const response = await fetch(latestBlob.url, { cache: 'no-store' });
-        if (response.ok) {
-          const data = await response.json();
-          return res.status(200).json({ events: data });
-        }
-      }
-      return res.status(200).json({ events: DEFAULT_EVENTS });
+      return res.status(200).json({ events: await readEvents() });
     } catch (err) {
       console.error('Error fetching events blob:', err);
       return res.status(200).json({ events: DEFAULT_EVENTS });
@@ -48,33 +55,25 @@ export default async function handler(req, res) {
   // POST: Update, Add, or Delete events (Protected by password)
   if (req.method === 'POST') {
     try {
+      if (req.headers['content-type']?.split(';')[0] !== 'application/json') {
+        return res.status(415).json({ error: 'Expected JSON.' });
+      }
       const { password, action, event, eventId, events } = req.body || {};
 
-      if (password !== OWNER_PASSWORD) {
+      const secret = process.env.FISHRL_OWNER_PASSWORD;
+      if (!secret || typeof password !== 'string' || !timingSafeEqual(digest(password), digest(secret))) {
         return res.status(401).json({ error: 'Incorrect password! Access denied.' });
       }
 
-      // Fetch current events
-      let currentEvents = [...DEFAULT_EVENTS];
-      try {
-        const { blobs } = await list({ prefix: BLOB_FILENAME });
-        if (blobs.length > 0) {
-          const resp = await fetch(blobs[0].url, { cache: 'no-store' });
-          if (resp.ok) {
-            currentEvents = await resp.json();
-          }
-        }
-      } catch (e) {
-        console.warn('Could not read existing blob, using defaults:', e);
-      }
-
+      if (action === 'verify') return res.status(200).json({ success: true });
+      const currentEvents = await readEvents();
       let updatedEvents = [...currentEvents];
 
       if (action === 'set_all' && Array.isArray(events)) {
         updatedEvents = events;
       } else if (action === 'add' && event) {
         const newEvent = {
-          id: 'event_' + Date.now(),
+          id: 'event_' + randomUUID(),
           tag: event.tag || 'UPCOMING',
           title: event.title || 'New Tournament',
           description: event.description || '',
@@ -93,6 +92,10 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Invalid action or missing parameters.' });
       }
 
+      if (updatedEvents.length > 100 || !updatedEvents.every(validEvent) ||
+          new Set(updatedEvents.map(item => item.id)).size !== updatedEvents.length) {
+        return res.status(400).json({ error: 'Invalid event fields or link. Use an HTTPS link.' });
+      }
       // Save updated list to Vercel Blob
       await put(BLOB_FILENAME, JSON.stringify(updatedEvents, null, 2), {
         access: 'public',
@@ -104,7 +107,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ success: true, events: updatedEvents });
     } catch (err) {
       console.error('Error saving events:', err);
-      return res.status(500).json({ error: err.message || 'Server error saving events.' });
+      return res.status(500).json({ error: 'Server error saving events.' });
     }
   }
 
